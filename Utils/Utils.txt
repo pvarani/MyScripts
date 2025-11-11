@@ -1,0 +1,13 @@
+Param(
+    [Parameter(Position=0, ValueFromRemainingArguments=$true)]
+    [string[]]$Path
+)
+
+$scriptop = "Utils"
+$scriptname = $scriptop + "Op"
+. $PSScriptRoot\$scriptname.ps1
+
+$scriptcommand = Get-Command $scriptop -ErrorAction SilentlyContinue
+& $scriptcommand @PSBoundParameters
+
+exit

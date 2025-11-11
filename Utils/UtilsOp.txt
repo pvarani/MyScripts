@@ -1,0 +1,54 @@
+# Import-Module Utils -Version 2.0
+# Import-Module Work -Version 2.0
+
+. "$PSScriptRoot\2\Utils.ps1"
+
+$script:ScriptOpTableBlock = {
+    $ht = @{
+        "ScriptName" = (get-item ("{0}\{1}.ps1" -f $PSScriptRoot, (get-item -Path $PSScriptRoot).Name)).FullName
+    }
+    $_script_options = @("")
+    if ($_script_options.length -gt 0) {
+        $ht.Add("Option",  ([string[]]$_script_options))
+    }
+    return $ht
+}
+
+function script:Invoke-Utils {
+[CmdletBinding()]
+Param(
+    [Parameter(Position=0)]
+    [string[]]$Path
+)
+	if ($PSBoundParameters.Keys.Count -eq 0) {
+        # Get-InformationAboutScript 
+        $cp = Get-CommandProperties "Invoke-Utils"
+        # write-host $(Get-Command "Invoke-Utils" -Syntax)
+        $Command = Get-Command "Invoke-Utils"
+        $Parameters = $Command.Parameters.Values | Where-Object { $cp.Contains($_.Name) }
+        $Parameters.Name | ft
+    }
+	elseif ($PSBoundParameters.Keys.Count -eq 1 -and $Path -eq "init") {
+        $ht = & $ScriptOpTableBlock
+        if ($psISE) {
+            if (0) {
+                log "warn!!!!", "Need to unblock for ise!!!!!" -f magenta
+                $ht | fl
+            } 
+            else {
+                Set-Location $PSScriptRoot
+                $ht | fl
+                CreateHelpers @ht
+            }
+        }
+    }
+}
+Set-Alias -Name Utils -Value Invoke-Utils -Scope script
+
+$private:TestBlock = {
+    # $PSBoundParameters.Path = "init"
+    Invoke-Utils "init"
+    # Invoke-Utils
+}
+& $TestBlock
+

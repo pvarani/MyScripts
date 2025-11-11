@@ -1,0 +1,23 @@
+
+write-host (" ** {0}" -f $MyInvocation.MyCommand) -ForegroundColor DarkGreen
+
+$ExportPSModuleDataFile = {
+    $moduleFolder = ($PSScriptRoot | Get-Item)
+    $manifest = ("{0}\{1}.psd1" -f $moduleFolder.FullName, $moduleFolder.Parent.BaseName)
+    $df = Import-PowerShellDataFile $manifest
+    $mx = @{}
+    if ($df.FunctionsToExport) {
+        $mx.Add("Function", $df.FunctionsToExport)
+    }
+    if ($df.AliasesToExport) {
+        $mx.Add("Alias", $df.AliasesToExport)
+    }
+    if ($df.CmdletsToExport) {
+        $mx.Add("Cmdlet", $df.CmdletsToExport)
+    }
+    if ($df.VariablesToExport) {
+        $mx.Add("Variable", $df.VariablesToExport)
+    }
+    Export-ModuleMember @mx
+}
+& $ExportPSModuleDataFile

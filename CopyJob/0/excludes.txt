@@ -1,0 +1,22 @@
+/XF
+thumbs.db
+*.ap*
+*.swp
+*.dmp
+*.tmp
+pagefile.sys
+"$VAULT$.AVG"
+*.DS_Store
+*.log
+/XD
+WUTemp
+Recovery
+$RECYCLE.BIN
+Config.Msi
+_RESTORE
+MSOCache
+Recycled
+RECYCLER
+"Temporary Internet Files"
+"System Volume Information"
+"Apple TV Photo Cache"
